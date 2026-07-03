@@ -2,6 +2,8 @@
 
 A simple Currency Converter built using HTML, CSS and JavaScript.
 
+> This project uses a free Exchange Rate API. An API key may be required for live exchange rates.
+
 ## Features
 
 - Convert currencies
