@@ -1,83 +1,666 @@
+/* ===============================
+   Google Font & Global Reset
+================================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background-color: rgb(222, 135, 167);
+:root {
+
+    --primary: #6C63FF;
+    --secondary: #8B5CF6;
+    --white: #ffffff;
+    --glass: rgba(255,255,255,0.15);
+    --border: rgba(255,255,255,.25);
+    --text: #ffffff;
+    --shadow: rgba(0,0,0,.25);
+
 }
 
-.container {
-    background-color: aliceblue;
-    padding: 2rem;
-    border-radius: 1rem;
-    min-height: 45vh;
-    width: 40vh;
+body.dark{
+
+    --primary:#3b82f6;
+    --secondary:#2563eb;
+    --glass:rgba(25,25,35,.88);
+    --border:rgba(255,255,255,.08);
+    --text:#f5f5f5;
+    background:#0f172a;
+
 }
 
-form {
-    margin: 2rem 0 1rem 0;
+body{
+
+    font-family:"Poppins",sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow-x:hidden;
+
+    padding:25px;
+
+    background:linear-gradient(-45deg,#667eea,#764ba2,#6C63FF,#5b86e5);
+
+    background-size:400% 400%;
+
+    animation:bgAnimation 12s ease infinite;
+
+    position:relative;
+
 }
 
-form select,
-button,
-input {
-    width: 100%;
-    border: none;
-    outline: none;
-    border-radius: 0.75rem;
+/* Animated Background */
+
+@keyframes bgAnimation{
+
+0%{
+background-position:0% 50%;
 }
 
-form input {
-    border: 1px solid lightskyblue;
-    font-size: 1rem;
-    height: 3rem;
-    padding-left: 0.5rem;
+50%{
+background-position:100% 50%;
 }
 
-.dropdown {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 2rem;
+100%{
+background-position:0% 50%;
 }
 
-.dropdowni {
-    font-size: 1.5rem;
-    margin-top: 1rem;
 }
 
-.select-container img {
-    max-width: 2rem;
+.background-blur{
+
+    position:fixed;
+
+    width:420px;
+
+    height:420px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.18);
+
+    filter:blur(130px);
+
+    z-index:-1;
+
 }
 
-.select-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 6rem;
-    border-radius: 0.5rem;
-    border: 1px solid lightskyblue;
+/* ===============================
+   Container
+================================= */
+
+.container{
+
+    width:100%;
+
+    max-width:470px;
+
+    background:var(--glass);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid var(--border);
+
+    border-radius:24px;
+
+    padding:30px;
+
+    color:var(--text);
+
+    box-shadow:0 20px 45px var(--shadow);
+
+    animation:floatCard 1s ease;
+
 }
 
-.select-container select {
-    font-size: 1rem;
-    width: auto;
+@keyframes floatCard{
+
+from{
+
+opacity:0;
+transform:translateY(30px);
+
 }
 
-.msg {
-    margin: 2rem 0;
+to{
+
+opacity:1;
+transform:translateY(0);
+
 }
 
-form button {
-    height: 3rem;
-    background-color: #af4d98;
-    color: #fff;
-    font-size: 1.15rem;
-    cursor: pointer;
+}
+
+/* ===============================
+   Header
+================================= */
+
+.header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:flex-start;
+
+margin-bottom:25px;
+
+}
+
+.header h1{
+
+font-size:2rem;
+
+font-weight:700;
+
+display:flex;
+
+gap:10px;
+
+align-items:center;
+
+}
+
+.subtitle{
+
+margin-top:8px;
+
+opacity:.9;
+
+font-size:.95rem;
+
+}
+
+.theme-btn{
+
+width:48px;
+
+height:48px;
+
+border-radius:50%;
+
+border:none;
+
+background:rgba(255,255,255,.15);
+
+color:white;
+
+cursor:pointer;
+
+font-size:1rem;
+
+transition:.3s;
+
+}
+
+.theme-btn:hover{
+
+transform:rotate(20deg) scale(1.1);
+
+}
+
+/* ===============================
+   Form
+================================= */
+
+.amount{
+
+margin-bottom:20px;
+
+}
+
+.amount label{
+
+display:block;
+
+margin-bottom:8px;
+
+font-weight:600;
+
+}
+
+.amount input{
+
+width:100%;
+
+padding:15px;
+
+font-size:1rem;
+
+border-radius:14px;
+
+border:none;
+
+outline:none;
+
+transition:.3s;
+
+}
+
+.amount input:focus{
+
+box-shadow:0 0 0 4px rgba(255,255,255,.25);
+
+}
+
+/* ===============================
+   Dropdown
+================================= */
+
+.dropdown{
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+gap:15px;
+
+margin:25px 0;
+
+}
+
+.from,
+.to{
+
+flex:1;
+
+}
+
+.from label,
+.to label{
+
+display:block;
+
+margin-bottom:8px;
+
+font-weight:600;
+
+}
+
+.select-container{
+
+display:flex;
+
+align-items:center;
+
+padding:10px;
+
+background:white;
+
+border-radius:14px;
+
+}
+
+.select-container img{
+
+width:36px;
+
+margin-right:10px;
+
+border-radius:50%;
+
+}
+
+.select-container select{
+
+border:none;
+
+outline:none;
+
+width:100%;
+
+background:none;
+
+font-size:1rem;
+
+cursor:pointer;
+
+}
+
+/* ===============================
+   Swap
+================================= */
+
+.swap{
+
+width:58px;
+
+height:58px;
+
+border:none;
+
+border-radius:50%;
+
+background:white;
+
+color:var(--primary);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+cursor:pointer;
+
+transition:.4s;
+
+margin-top:25px;
+
+}
+
+.swap:hover{
+
+transform:rotate(180deg) scale(1.08);
+
+background:var(--primary);
+
+color:white;
+
+}
+
+/* ===============================
+   Result Card
+================================= */
+
+.result-card{
+
+background:rgba(255,255,255,.15);
+
+border-radius:18px;
+
+padding:18px;
+
+margin:25px 0;
+
+border:1px solid rgba(255,255,255,.18);
+
+}
+
+.msg{
+
+text-align:center;
+
+font-size:1rem;
+
+font-weight:600;
+
+line-height:1.6;
+
+}
+
+/* ===============================
+   Convert Button
+================================= */
+
+.convert-btn{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:14px;
+
+background:white;
+
+color:var(--primary);
+
+font-size:1rem;
+
+font-weight:700;
+
+cursor:pointer;
+
+transition:.35s;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:10px;
+
+}
+
+.convert-btn:hover{
+
+background:var(--primary);
+
+color:white;
+
+transform:translateY(-3px);
+
+box-shadow:0 12px 25px rgba(0,0,0,.25);
+
+}
+
+/* ===============================
+   History
+================================= */
+
+.history{
+
+margin-top:30px;
+
+}
+
+.history-header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:15px;
+
+}
+
+.history-header button{
+
+width:auto;
+
+padding:8px 15px;
+
+font-size:.85rem;
+
+border-radius:10px;
+
+}
+
+.history h3{
+
+font-size:1.05rem;
+
+display:flex;
+
+align-items:center;
+
+gap:8px;
+
+}
+
+#historyList{
+
+list-style:none;
+
+max-height:180px;
+
+overflow-y:auto;
+
+}
+
+#historyList li{
+
+padding:12px;
+
+margin-bottom:10px;
+
+border-radius:12px;
+
+background:rgba(255,255,255,.12);
+
+font-size:.92rem;
+
+transition:.3s;
+
+}
+
+#historyList li:hover{
+
+transform:translateX(5px);
+
+background:rgba(255,255,255,.2);
+
+}
+
+.empty-history{
+
+text-align:center;
+
+opacity:.8;
+
+}
+
+/* ===============================
+   Footer
+================================= */
+
+footer{
+
+margin-top:25px;
+
+text-align:center;
+
+font-size:.85rem;
+
+opacity:.9;
+
+}
+
+/* ===============================
+   Loader
+================================= */
+
+.loader{
+
+position:fixed;
+
+inset:0;
+
+background:rgba(0,0,0,.4);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:1000;
+
+}
+
+.hidden{
+
+display:none;
+
+}
+
+.spinner{
+
+width:55px;
+
+height:55px;
+
+border:5px solid rgba(255,255,255,.3);
+
+border-top:5px solid white;
+
+border-radius:50%;
+
+animation:spin 1s linear infinite;
+
+}
+
+@keyframes spin{
+
+100%{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+/* ===============================
+   Responsive
+================================= */
+
+@media(max-width:550px){
+
+.container{
+
+padding:22px;
+
+}
+
+.header{
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+.theme-btn{
+
+align-self:flex-end;
+
+}
+
+.dropdown{
+
+flex-direction:column;
+
+}
+
+.swap{
+
+margin:0;
+
+transform:rotate(90deg);
+
+}
+
+.swap:hover{
+
+transform:rotate(270deg);
+
+}
+
+.header h1{
+
+font-size:1.6rem;
+
+}
+
+.subtitle{
+
+font-size:.88rem;
+
+}
+
 }

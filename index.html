@@ -1,43 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Currency Converter</title>
-    <link href = "style.css" rel = "stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Currency Converter | Ishita</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+    <!-- Background Blur -->
+    <div class="background-blur"></div>
+
     <div class="container">
-        <h2> Currency Converter</h2>
+
+        <!-- Header -->
+
+        <div class="header">
+
+            <div>
+                <h1>
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                    Currency Converter
+                </h1>
+
+                <p class="subtitle">
+                    Fast • Accurate • Live Exchange Rates
+                </p>
+            </div>
+
+            <!-- Dark Mode Button (JS later) -->
+
+            <button id="themeBtn" class="theme-btn" type="button" title="Toggle Theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+        </div>
+
         <form>
+
+            <!-- Amount -->
+
             <div class="amount">
-                <p> Enter Amount</p>
-                <input value = "100" type = "text"/>
+
+                <label for="amountInput">
+                    Enter Amount
+                </label>
+
+                <input
+                    id="amountInput"
+                    type="number"
+                    placeholder="Enter Amount"
+                    value="100"
+                    min="1"
+                    required>
+
             </div>
+
+            <!-- Currency Selection -->
+
             <div class="dropdown">
+
                 <div class="from">
-                <p>From</p>
-                <div class="select-container">
-                    <img src="https://flagsapi.com/US/flat/64.png">
-                  <select name = "from"></select>
+
+                    <label>From</label>
+
+                    <div class="select-container">
+
+                        <img
+                            src="https://flagsapi.com/US/flat/64.png"
+                            alt="From Country">
+
+                        <select name="from"></select>
+
+                    </div>
+
                 </div>
-                </div>
-            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+                <!-- Swap -->
+
+                <button
+                    class="swap"
+                    type="button"
+                    title="Swap Currency">
+
+                    <i class="fa-solid fa-right-left"></i>
+
+                </button>
+
                 <div class="to">
-                    <p>to</p>
-                <div class="select-container">
-                    <img src="https://flagsapi.com/IN/flat/64.png">
-                  <select name = "to">
-                  </select>
+
+                    <label>To</label>
+
+                    <div class="select-container">
+
+                        <img
+                            src="https://flagsapi.com/IN/flat/64.png"
+                            alt="To Country">
+
+                        <select name="to"></select>
+
+                    </div>
+
                 </div>
-                </div>
+
             </div>
-            <div class="msg">1USD = 80 INR</div>
-            <button> Get Exchange Rate</button>
+
+            <!-- Result Card -->
+
+            <div class="result-card">
+
+                <div class="msg">
+                    Exchange Rate will appear here
+                </div>
+
+            </div>
+
+            <!-- Button -->
+
+            <button class="convert-btn" type="submit">
+
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+                Convert Currency
+
+            </button>
+
         </form>
+
+        <!-- Recent History -->
+
+        <section class="history">
+
+            <div class="history-header">
+
+                <h3>
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    Recent Conversions
+
+                </h3>
+
+                <button
+                    id="clearHistory"
+                    type="button">
+
+                    Clear
+
+                </button>
+
+            </div>
+
+            <ul id="historyList">
+
+                <li class="empty-history">
+
+                    No conversions yet.
+
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- Footer -->
+
+        <footer>
+
+            <p>
+
+                Made with ❤️ by <strong>Ishita</strong>
+
+            </p>
+
+        </footer>
+
     </div>
-    <script src = "code.js"></script>
+
+    <!-- Loader -->
+
+    <div class="loader hidden">
+
+        <div class="spinner"></div>
+
+    </div>
+
+    <script src="code.js"></script>
     <script src="app.js"></script>
+
 </body>
+
 </html>
